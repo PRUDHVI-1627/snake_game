@@ -67,9 +67,18 @@ highScoreElement.textContent = highScore;
 placeFood();
 render();
 
+const modes = {
+    beginner: {start: 400, fastest: 250},
+    mid:      {start: 300, fastest: 150},
+    advanced: {start: 200, fastest: 80}
+};
+const modeSelect = document.querySelector("#mode");
+modeSelect.value = localStorage.getItem("snakeMode") || "beginner";
+
 let game;
 let isOver = false;
-let speed = 400;
+let speed;
+let fastest;
 
 function gameOver(){
     clearInterval(game);
@@ -78,6 +87,7 @@ function gameOver(){
     document.querySelector("#popup-title").textContent = "Game Over";
     document.querySelector("#popup-text").textContent = `Your score: ${score}`;
     document.querySelector("#start").textContent = "Play Again";
+    modeSelect.hidden = true;
     document.querySelector("#overlay").classList.remove("hidden");
 }
 
@@ -117,7 +127,7 @@ function update(){
             localStorage.setItem("snakeHighScore", highScore);
         }
         placeFood();
-        if(speed > 150){
+        if(speed > fastest){
             speed -= 10;
             clearInterval(game);
             game = setInterval(update, speed);
@@ -152,9 +162,12 @@ startButton.addEventListener("click", ()=>{
         location.reload();
         return;
     }
+    speed = modes[modeSelect.value].start;
+    fastest = modes[modeSelect.value].fastest;
+    localStorage.setItem("snakeMode", modeSelect.value);
     overlay.classList.add("hidden");
     startButton.blur();
-    game = setInterval(update, 400);
+    game = setInterval(update, speed);
     timer = setInterval(updateTime, 1000);
 });
 
