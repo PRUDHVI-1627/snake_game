@@ -47,11 +47,17 @@ function placeFood(){
     blocks[`${food.y}-${food.x}`].classList.add("food");
 }
 
+const wasd = {w:"up", a:"left", s:"down", d:"right"};
+
+function changeDirection(newDirection){
+    if(moves[newDirection] && newDirection !== opposite[direction]){
+        nextDirection = newDirection;
+    }
+}
+
 document.addEventListener("keydown", e=>{
     const key = e.key.replace("Arrow", "").toLowerCase();
-    if(moves[key] && key !== opposite[direction]){
-        nextDirection = key;
-    }
+    changeDirection(wasd[key] || key);
 });
 
 const highScoreElement = document.querySelector("#high-score");
