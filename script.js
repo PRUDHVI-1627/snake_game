@@ -70,13 +70,22 @@ const game = setInterval(()=>{
         return;
     }
 
+    const eating = head.x === food.x && head.y === food.y;
+    const body = eating ? snake : snake.slice(0, -1);
+
+    if(body.some(s => s.x === head.x && s.y === head.y)){
+        clearInterval(game);
+        alert("Game over");
+        return;
+    }
+
     snake.forEach(segment=>{
         blocks[`${segment.y}-${segment.x}`].classList.remove("fill");
     });
 
     snake.unshift(head);
 
-    if(head.x === food.x && head.y === food.y){
+    if(eating){
         blocks[`${food.y}-${food.x}`].classList.remove("food");
         score++;
         scoreElement.textContent = score;
