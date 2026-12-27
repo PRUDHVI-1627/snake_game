@@ -4,6 +4,8 @@ A classic Snake game built with HTML, CSS and vanilla JavaScript.
 
 **Play it here:** https://snakegame-eight-pi.vercel.app/
 
+![Snake Game start screen](screenshot.png)
+
 ## Features
 
 - Three modes: Beginner, Mid and Advanced
