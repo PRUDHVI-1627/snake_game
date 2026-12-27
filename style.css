@@ -100,3 +100,12 @@ section .infos{
     border-radius: var(--border-radius-sm);
     cursor: pointer;
 }
+
+#overlay{
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.7);
+}
