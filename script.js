@@ -70,6 +70,7 @@ const game = setInterval(()=>{
 
     if(head.x < 0 || head.x >= cols || head.y < 0 || head.y >= rows){
         clearInterval(game);
+        clearInterval(timer);
         alert("Game over");
         return;
     }
@@ -105,3 +106,13 @@ const game = setInterval(()=>{
 
     render();
 }, 400);
+
+const timeElement = document.querySelector("#time");
+let seconds = 0;
+
+const timer = setInterval(()=>{
+    seconds++;
+    const mm = String(Math.floor(seconds / 60)).padStart(2, "0");
+    const ss = String(seconds % 60).padStart(2, "0");
+    timeElement.textContent = `${mm}-${ss}`;
+}, 1000);
