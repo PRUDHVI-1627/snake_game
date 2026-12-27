@@ -62,6 +62,18 @@ placeFood();
 render();
 
 let game;
+let isOver = false;
+
+function gameOver(){
+    clearInterval(game);
+    clearInterval(timer);
+    isOver = true;
+    document.querySelector("#popup-title").textContent = "Game Over";
+    document.querySelector("#popup-text").textContent = `Your score: ${score}`;
+    document.querySelector("#start").textContent = "Play Again";
+    document.querySelector("#overlay").classList.remove("hidden");
+}
+
 function update(){
     direction = nextDirection;
     const head = {
@@ -70,9 +82,7 @@ function update(){
     };
 
     if(head.x < 0 || head.x >= cols || head.y < 0 || head.y >= rows){
-        clearInterval(game);
-        clearInterval(timer);
-        alert("Game over");
+        gameOver();
         return;
     }
 
@@ -80,9 +90,7 @@ function update(){
     const body = eating ? snake : snake.slice(0, -1);
 
     if(body.some(s => s.x === head.x && s.y === head.y)){
-        clearInterval(game);
-        clearInterval(timer);
-        alert("Game over");
+        gameOver();
         return;
     }
 
@@ -128,7 +136,12 @@ const overlay = document.querySelector("#overlay");
 const startButton = document.querySelector("#start");
 
 startButton.addEventListener("click", ()=>{
+    if(isOver){
+        location.reload();
+        return;
+    }
     overlay.classList.add("hidden");
+    startButton.blur();
     game = setInterval(update, 400);
     timer = setInterval(updateTime, 1000);
 });
