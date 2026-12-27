@@ -54,6 +54,10 @@ document.addEventListener("keydown", e=>{
     }
 });
 
+const highScoreElement = document.querySelector("#high-score");
+let highScore = Number(localStorage.getItem("snakeHighScore")) || 0;
+highScoreElement.textContent = highScore;
+
 placeFood();
 render();
 
@@ -89,6 +93,11 @@ const game = setInterval(()=>{
         blocks[`${food.y}-${food.x}`].classList.remove("food");
         score++;
         scoreElement.textContent = score;
+        if(score > highScore){
+            highScore = score;
+            highScoreElement.textContent = highScore;
+            localStorage.setItem("snakeHighScore", highScore);
+        }
         placeFood();
     } else {
         snake.pop();
