@@ -121,3 +121,13 @@ section .infos{
     border-radius: var(--border-radius-md);
 }
 
+#start{
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border: none;
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+}
+
+#overlay.hidden{
+    display: none;
+}
