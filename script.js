@@ -63,6 +63,7 @@ render();
 
 let game;
 let isOver = false;
+let speed = 400;
 
 function gameOver(){
     clearInterval(game);
@@ -110,6 +111,11 @@ function update(){
             localStorage.setItem("snakeHighScore", highScore);
         }
         placeFood();
+        if(speed > 150){
+            speed -= 10;
+            clearInterval(game);
+            game = setInterval(update, speed);
+        }
     } else {
         snake.pop();
     }
