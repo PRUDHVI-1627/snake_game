@@ -157,3 +157,9 @@ startButton.addEventListener("click", ()=>{
     game = setInterval(update, 400);
     timer = setInterval(updateTime, 1000);
 });
+
+document.querySelectorAll(".controls button").forEach(button=>{
+    button.addEventListener("click", ()=>{
+        changeDirection(button.dataset.dir);
+    });
+});
