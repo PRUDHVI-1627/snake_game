@@ -116,3 +116,7 @@ const timer = setInterval(()=>{
     const ss = String(seconds % 60).padStart(2, "0");
     timeElement.textContent = `${mm}-${ss}`;
 }, 1000);
+
+document.querySelector("#restart").addEventListener("click", ()=>{
+    location.reload();
+});
