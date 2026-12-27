@@ -61,7 +61,8 @@ highScoreElement.textContent = highScore;
 placeFood();
 render();
 
-const game = setInterval(()=>{
+let game;
+function update(){
     direction = nextDirection;
     const head = {
         x: snake[0].x + moves[direction].x,
@@ -80,6 +81,7 @@ const game = setInterval(()=>{
 
     if(body.some(s => s.x === head.x && s.y === head.y)){
         clearInterval(game);
+        clearInterval(timer);
         alert("Game over");
         return;
     }
@@ -105,18 +107,28 @@ const game = setInterval(()=>{
     }
 
     render();
-}, 400);
+}
 
 const timeElement = document.querySelector("#time");
 let seconds = 0;
 
-const timer = setInterval(()=>{
+let timer;
+function updateTime(){
     seconds++;
     const mm = String(Math.floor(seconds / 60)).padStart(2, "0");
     const ss = String(seconds % 60).padStart(2, "0");
     timeElement.textContent = `${mm}-${ss}`;
-}, 1000);
+}
 
 document.querySelector("#restart").addEventListener("click", ()=>{
     location.reload();
+});
+
+const overlay = document.querySelector("#overlay");
+const startButton = document.querySelector("#start");
+
+startButton.addEventListener("click", ()=>{
+    overlay.classList.add("hidden");
+    game = setInterval(update, 400);
+    timer = setInterval(updateTime, 1000);
 });
